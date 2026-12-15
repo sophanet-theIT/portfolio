@@ -109,7 +109,7 @@
         <a href="#contact" class="hover:text-[#1D5C8C] dark:hover:text-[#7CC2F5] transition-colors">Contact</a>
       </nav>
 
-      <!-- Right Action Controls (Theme Toggle + Dynamic Résumé CTA + Mobile Button) -->
+      <!-- Right Action Controls (Theme Toggle + Dynamic Resume CTA + Mobile Button) -->
       <div class="flex items-center gap-2.5">
         <!-- Dark / Light Mode Toggle -->
         <button
@@ -129,7 +129,7 @@
           </svg>
         </button>
 
-        <!-- Dynamic Résumé Button (Populated via SITE_CONFIG.resumeUrl) -->
+        <!-- Dynamic Resume Button (Populated via SITE_CONFIG.resumeUrl) -->
         <a
           id="nav-resume-btn"
           href="./resume.pdf"
@@ -256,7 +256,7 @@
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                <span id="hero-resume-label">Download Résumé (PDF)</span>
+                <span id="hero-resume-label">Download Resume (PDF)</span>
               </a>
             </div>
           </div>
@@ -776,7 +776,7 @@
                 </a>
               </div>
 
-              <!-- Direct Download Résumé PDF Card -->
+              <!-- Direct Download Resume PDF Card -->
               <a
                 id="contact-resume-card"
                 href="./resume.pdf"
@@ -785,7 +785,7 @@
               >
                 <div>
                   <p class="text-xs font-medium opacity-80">Curriculum Vitae</p>
-                  <p class="font-bold text-sm">Download Résumé (PDF)</p>
+                  <p class="font-bold text-sm">Download Resume (PDF)</p>
                 </div>
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -836,7 +836,7 @@
                   <option value="Network Engineering Opportunity">Network Engineering Opportunity</option>
                   <option value="NOC Operations Role">NOC Operations Role</option>
                   <option value="IT Support / Help Desk Role">IT Support / Help Desk Role</option>
-                  <option value="Request Latest Résumé (PDF)">Request Latest Résumé (PDF)</option>
+                  <option value="Request Latest Resume (PDF)">Request Latest Resume (PDF)</option>
                 </select>
               </div>
 
@@ -962,13 +962,13 @@
   <script>
     /**
      * =========================================================================
-     * SITE_CONFIG — Edit your personal details & résumé path in one place.
+     * SITE_CONFIG — Edit your personal details & Resume path in one place.
      *
-     * HOW TO ENABLE DIRECT PDF RÉSUMÉ DOWNLOAD LATER:
+     * HOW TO ENABLE DIRECT PDF Resume DOWNLOAD LATER:
      * 1. Place your PDF file in the same folder as index.html (e.g., 'resume.pdf').
      * 2. Change `resumeUrl: ''` below to `resumeUrl: './resume.pdf'`.
      * 3. The Navbar and Hero buttons will automatically switch from
-     *    "Request Résumé" to a direct "Download Résumé" link.
+     *    "Request Resume" to a direct "Download Resume" link.
      * =========================================================================
      */
     const SITE_CONFIG = {
@@ -1189,12 +1189,12 @@
         contactResumeCard.setAttribute('download', SITE_CONFIG.resumeFilename || 'Phoeurn_Sophanet_Resume.pdf');
       }
 
-      // Configure dynamic Résumé buttons based on SITE_CONFIG.resumeUrl
+      // Configure dynamic Resume buttons based on SITE_CONFIG.resumeUrl
       const hasResume = Boolean(SITE_CONFIG.resumeUrl && SITE_CONFIG.resumeUrl.trim() !== '');
       const resumeTargets = [
-        { btn: document.getElementById('nav-resume-btn'), label: document.getElementById('nav-resume-label'), text: 'Download Résumé' },
-        { btn: document.getElementById('mobile-resume-btn'), label: document.getElementById('mobile-resume-label'), text: 'Download Résumé (PDF)' },
-        { btn: document.getElementById('hero-resume-btn'), label: document.getElementById('hero-resume-label'), text: 'Download Résumé (PDF)' },
+        { btn: document.getElementById('nav-resume-btn'), label: document.getElementById('nav-resume-label'), text: 'Download Resume' },
+        { btn: document.getElementById('mobile-resume-btn'), label: document.getElementById('mobile-resume-label'), text: 'Download Resume (PDF)' },
+        { btn: document.getElementById('hero-resume-btn'), label: document.getElementById('hero-resume-label'), text: 'Download Resume (PDF)' },
       ];
 
       resumeTargets.forEach(({ btn, label, text }) => {
@@ -1206,7 +1206,7 @@
         } else {
           btn.href = '#contact';
           btn.removeAttribute('download');
-          label.textContent = 'Request Résumé';
+          label.textContent = 'Request Resume';
         }
       });
 
