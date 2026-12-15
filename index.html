@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phoeurn Sophanet | Network Engineering, NOC &amp; IT Support Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            lightBg: '#F6FAFE',
+            lightBorder: '#D8E6F3',
+            mainText: '#172533',
+            secText: '#475767',
+            babyBlue: '#BBDDF7',
+            babyBlueHover: '#A3D1F5',
+            babyBlueText: '#042C53',
+            brandLink: '#1D5C8C',
+            darkBg: '#0B1520',
+            darkCard: '#122131',
+            darkBorder: '#23384E',
+            darkMainText: '#F1F6FA',
+            darkSecText: '#9EB1C4',
+            darkLink: '#7CC2F5',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle grid background texture for technical depth */
+    .bg-tech-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(29, 92, 140, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 92, 140, 0.08) 1px, transparent 1px);
+    }
+    html.dark .bg-tech-grid {
+      background-image: 
+        linear-gradient(to right, rgba(124, 194, 245, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 194, 245, 0.08) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6FAFE;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: #0B1520;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BBDDF7;
+      border-radius: 9999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #23384E;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1D5C8C;
+    }
+  </style>
+</head>
+<body class="bg-[#F6FAFE] text-[#172533] dark:bg-[#0B1520] dark:text-[#F1F6FA] font-sans antialiased selection:bg-[#BBDDF7] selection:text-[#042C53] transition-colors duration-200">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#F6FAFE]/90 dark:bg-[#0B1520]/90 border-b border-[#D8E6F3] dark:border-[#23384E] transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand / Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-lg bg-[#BBDDF7] border border-[#A3D1F5] flex items-center justify-center font-bold text-sm text-[#042C53] group-hover:bg-[#A3D1F5] transition-colors">
+          PS.
+        </span>
+        <span class="font-bold tracking-tight text-base sm:text-lg text-[#172533] dark:text-[#F1F6FA]">
+          Phoeurn Sophanet
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#475767] dark:text-[#9EB1C4]">
+        <a href="#about" class="hover:text-[#1D5C8C] dark:hover:text-[#7CC2F5] transition-colors">About</a>
+        <a href="#skills" class="hover:text-[#1D5C8C] dark:hover:text-[#7CC2F5] transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-[#1D5C8C] dark:hover:text-[#7CC2F5] transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-[#1D5C8C] dark:hover:text-[#7CC2F5] transition-colors">Experience</a>
+        <a href="#certifications" class="hover:text-[#1D5C8C] dark:hover:text-[#7CC2F5] transition-colors">Certifications</a>
+        <a href="#contact" class="hover:text-[#1D5C8C] dark:hover:text-[#7CC2F5] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action Controls (Theme Toggle + Dynamic Résumé CTA + Mobile Button) -->
+      <div class="flex items-center gap-2.5">
+        <!-- Dark / Light Mode Toggle -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="p-2.5 rounded-lg border border-[#D8E6F3] dark:border-[#23384E] bg-white dark:bg-[#122131] text-[#1D5C8C] dark:text-[#7CC2F5] hover:bg-[#EBF5FD] dark:hover:bg-[#1A2E44] transition-colors"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Dynamic Résumé Button (Populated via SITE_CONFIG.resumeUrl) -->
+        <a
+          id="nav-resume-btn"
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#BBDDF7] text-[#042C53] hover:bg-[#A3D1F5] transition-colors shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span id="nav-resume-label">Request Résumé</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-lg border border-[#D8E6F3] dark:border-[#23384E] bg-white dark:bg-[#122131] text-[#172533] dark:text-[#F1F6FA]"
+        >
+          <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#D8E6F3] dark:border-[#23384E] bg-[#F6FAFE] dark:bg-[#0B1520] px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#172533] dark:text-[#F1F6FA] hover:bg-[#EBF5FD] dark:hover:bg-[#122131]">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#172533] dark:text-[#F1F6FA] hover:bg-[#EBF5FD] dark:hover:bg-[#122131]">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#172533] dark:text-[#F1F6FA] hover:bg-[#EBF5FD] dark:hover:bg-[#122131]">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#172533] dark:text-[#F1F6FA] hover:bg-[#EBF5FD] dark:hover:bg-[#122131]">Experience</a>
+      <a href="#certifications" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#172533] dark:text-[#F1F6FA] hover:bg-[#EBF5FD] dark:hover:bg-[#122131]">Certifications</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#172533] dark:text-[#F1F6FA] hover:bg-[#EBF5FD] dark:hover:bg-[#122131]">Contact</a>
+      <div class="pt-2">
+        <a
+          id="mobile-resume-btn"
+          href="#contact"
+          class="mobile-nav-link flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#BBDDF7] text-[#042C53] hover:bg-[#A3D1F5]"
+        >
+          <span id="mobile-resume-label">Request Résumé</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION                                                       -->
+    <!-- ===================================================================== -->
+    <section id="about" class="relative overflow-hidden bg-tech-grid border-b border-[#D8E6F3] dark:border-[#23384E]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          <!-- Left Column: Intro, Value Proposition & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- High-Contrast Emerald Availability Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#D1FAE5] dark:bg-emerald-950/70 border border-emerald-400/50 dark:border-emerald-700/60 text-[#065F46] dark:text-emerald-300 text-xs font-semibold">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 dark:bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600 dark:bg-emerald-400"></span>
+              </span>
+              <span>Open to Entry-Level &amp; Intern Roles: Network Engineer | NOC | IT Support</span>
+            </div>
+
+            <!-- Main Headline -->
+            <div class="space-y-3">
+              <h1 id="hero-name" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#172533] dark:text-[#F1F6FA]">
+                Phoeurn Sophanet
+              </h1>
+              <p id="hero-headline" class="text-lg sm:text-xl font-semibold text-[#1D5C8C] dark:text-[#7CC2F5]">
+                Network Engineering, NOC Operations &amp; IT Support Specialist
+              </p>
+            </div>
+
+            <!-- Concise 2-Sentence Summary -->
+            <p class="text-base sm:text-lg leading-relaxed text-[#475767] dark:text-[#9EB1C4] max-w-2xl">
+              Information Technology undergraduate and hands-on IT Support Assistant bridging day-to-day enterprise troubleshooting with CCNA-level routing, switching, and VLAN architecture. Experienced in Ubuntu Linux administration, network diagnostics, and building reliable internal tools to keep infrastructure running smoothly.
+            </p>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-[#BBDDF7] text-[#042C53] hover:bg-[#A3D1F5] transition-colors shadow-sm"
+              >
+                <span>Explore Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+
+              <a
+                href="#contact"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border border-[#BBDDF7] dark:border-[#23384E] bg-white dark:bg-[#122131] text-[#1D5C8C] dark:text-[#7CC2F5] hover:bg-[#EBF5FD] dark:hover:bg-[#1A2E44] transition-colors"
+              >
+                <span>Contact Me</span>
+              </a>
+
+              <a
+                id="hero-resume-btn"
+                href="#contact"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs border border-[#BBDDF7] dark:border-[#23384E] bg-white dark:bg-[#122131] text-[#1D5C8C] dark:text-[#7CC2F5] hover:bg-[#EBF5FD] dark:hover:bg-[#1A2E44] transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span id="hero-resume-label">Request Résumé</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Terminal Profile Card (ONLY place using font-mono) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-[#23384E] bg-[#0B1520] dark:bg-[#122131] shadow-xl overflow-hidden font-mono">
+              <!-- Terminal Window Top Bar -->
+              <div class="px-4 py-3 bg-[#122131] dark:bg-[#0B1520] border-b border-[#23384E] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span class="text-xs text-[#9EB1C4]">bash — 80x24</span>
+              </div>
+
+              <!-- Terminal Body -->
+              <div class="p-5 sm:p-6 text-xs sm:text-sm space-y-4 text-[#F1F6FA]">
+                <div class="flex items-center gap-2 text-emerald-400">
+                  <span>sophanet@noc-lab:~$</span>
+                  <span class="text-[#F1F6FA]">neofetch --profile</span>
+                </div>
+
+                <div class="border-t border-[#23384E] pt-3 space-y-2.5">
+                  <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span class="text-[#7CC2F5] font-semibold">Location:</span>
+                    <span class="text-[#F1F6FA]">Phnom Penh, Cambodia</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span class="text-[#7CC2F5] font-semibold">Target Roles:</span>
+                    <span class="text-[#F1F6FA]">Network Eng / NOC / IT Support</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span class="text-[#7CC2F5] font-semibold">Core Focus:</span>
+                    <span class="text-[#F1F6FA]">OSPFv2, VLANs, Linux, IT Ops</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span class="text-[#7CC2F5] font-semibold">Education:</span>
+                    <span class="text-[#F1F6FA]">B.S. IT — Year 3 (NUM)</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span class="text-[#7CC2F5] font-semibold">Availability:</span>
+                    <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                      Immediate (Full-Time / Intern)
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Color Swatch Bar -->
+                <div class="pt-2 flex items-center gap-1.5">
+                  <span class="w-5 h-2.5 rounded-sm bg-slate-600"></span>
+                  <span class="w-5 h-2.5 rounded-sm bg-rose-500"></span>
+                  <span class="w-5 h-2.5 rounded-sm bg-emerald-400"></span>
+                  <span class="w-5 h-2.5 rounded-sm bg-amber-400"></span>
+                  <span class="w-5 h-2.5 rounded-sm bg-[#BBDDF7]"></span>
+                  <span class="w-5 h-2.5 rounded-sm bg-[#7CC2F5]"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. TECHNICAL SKILLS MATRIX                                            -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="py-16 sm:py-20 border-b border-[#D8E6F3] dark:border-[#23384E]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-2">
+            Technical Capabilities
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#172533] dark:text-[#F1F6FA]">
+            Core Infrastructure &amp; Engineering Stack
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-[#475767] dark:text-[#9EB1C4]">
+            Practical skills spanning enterprise routing &amp; switching, Linux/Windows administration, and automation scripting.
+          </p>
+        </div>
+
+        <!-- 3-Column Responsive Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Category 1: Networking & Security -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#BBDDF7] flex items-center justify-center text-[#042C53]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-[#172533] dark:text-[#F1F6FA]">Networking &amp; Security</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">VLANs &amp; 802.1Q Trunking</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Multi-Area OSPFv2</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Static &amp; Dynamic NAT/PAT</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Standard &amp; Extended ACLs</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">VLSM Subnetting</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">SSH &amp; NTP Hardening</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Nmap Scanning</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Systems & Infrastructure -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#BBDDF7] flex items-center justify-center text-[#042C53]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-[#172533] dark:text-[#F1F6FA]">Systems &amp; Infrastructure</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Ubuntu Linux Administration</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">CentOS / RHEL Fundamentals</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Windows Desktop &amp; Server</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">VirtualBox &amp; VMware</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Hardware Diagnostics</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">ISP &amp; Link Troubleshooting</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Scripting & Tools -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#BBDDF7] flex items-center justify-center text-[#042C53]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-[#172533] dark:text-[#F1F6FA]">Scripting &amp; Tools</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Python (PySide6, NumPy)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">C# (.NET WinForms)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Git &amp; GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Packet Tracer &amp; GNS3</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Linux USB HID / udev</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">Local AI Agent Workflows</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FEATURED PROJECTS HUB (DATA-DRIVEN & FILTERABLE)                   -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-[#D8E6F3] dark:border-[#23384E]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header & Category Filters -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-2">
+              Engineering Lab &amp; Builds
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#172533] dark:text-[#F1F6FA]">
+              Featured Projects &amp; Topologies
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-[#475767] dark:text-[#9EB1C4]">
+              Explore network engineering labs, Linux hardware utilities, and desktop software. Click any project to inspect its architecture and implementation details.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+            <button data-filter="All" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#BBDDF7] text-[#042C53] transition-colors">
+              All
+            </button>
+            <button data-filter="Networking" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#122131] text-[#1D5C8C] dark:text-[#7CC2F5] border border-[#BBDDF7] dark:border-[#23384E] hover:bg-[#EBF5FD] dark:hover:bg-[#1A2E44] transition-colors">
+              Networking
+            </button>
+            <button data-filter="Linux & Systems" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#122131] text-[#1D5C8C] dark:text-[#7CC2F5] border border-[#BBDDF7] dark:border-[#23384E] hover:bg-[#EBF5FD] dark:hover:bg-[#1A2E44] transition-colors">
+              Linux &amp; Systems
+            </button>
+            <button data-filter="Software & Tools" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#122131] text-[#1D5C8C] dark:text-[#7CC2F5] border border-[#BBDDF7] dark:border-[#23384E] hover:bg-[#EBF5FD] dark:hover:bg-[#1A2E44] transition-colors">
+              Software &amp; Tools
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamically Rendered Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards are injected by JavaScript from PROJECTS_DATA -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. EXPERIENCE & EDUCATION (2-COLUMN SPLIT)                            -->
+    <!-- ===================================================================== -->
+    <section id="experience" class="py-16 sm:py-20 border-b border-[#D8E6F3] dark:border-[#23384E]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Left Column: Work Experience -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-2">
+                Career Track
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#172533] dark:text-[#F1F6FA]">
+                Professional Experience
+              </h2>
+            </div>
+
+            <div class="relative pl-6 border-l-2 border-[#BBDDF7] dark:border-[#23384E] space-y-8">
+              <div class="relative rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] shadow-sm">
+                <!-- Timeline Dot -->
+                <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-[#1D5C8C] dark:bg-[#7CC2F5] border-4 border-[#F6FAFE] dark:border-[#0B1520]"></span>
+                
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                  <div>
+                    <h3 class="text-lg font-bold text-[#172533] dark:text-[#F1F6FA]">
+                      Administrator &amp; IT Support Assistant
+                    </h3>
+                    <p class="text-sm font-semibold text-[#1D5C8C] dark:text-[#7CC2F5]">
+                      V Chartered Accountants Co., Ltd — Phnom Penh
+                    </p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#BBDDF7] text-[#042C53]">
+                    Operations &amp; Support
+                  </span>
+                </div>
+
+                <ul class="space-y-2.5 text-sm text-[#475767] dark:text-[#9EB1C4] list-disc pl-5">
+                  <li>Diagnosed and resolved daily workstation software, operating system, and local network connectivity issues to minimize staff downtime.</li>
+                  <li>Managed office IT peripheral inventory, hardware procurement evaluations, and third-party vendor repair coordination.</li>
+                  <li>Evaluated commercial ISP packages, bandwidth reliability, and router configurations to maintain stable office internet uptime.</li>
+                  <li>Administered technical submissions and compliance workflows across official government and regulatory web portals.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Education -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-2">
+                Academic Background
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#172533] dark:text-[#F1F6FA]">
+                Education
+              </h2>
+            </div>
+
+            <div class="rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] space-y-4 shadow-sm">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#BBDDF7] text-[#042C53]">
+                Full Scholarship Recipient
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-[#172533] dark:text-[#F1F6FA]">
+                  Bachelor of Science in Information Technology
+                </h3>
+                <p class="text-sm font-semibold text-[#1D5C8C] dark:text-[#7CC2F5] mt-1">
+                  National University of Management (NUM)
+                </p>
+                <p class="text-xs text-[#475767] dark:text-[#9EB1C4] mt-1">
+                  Phnom Penh, Cambodia • Year 3 Undergraduate
+                </p>
+              </div>
+              <p class="text-sm text-[#475767] dark:text-[#9EB1C4] leading-relaxed border-t border-[#D8E6F3] dark:border-[#23384E] pt-4">
+                Focused on computer networking, operating systems, database architecture, and object-oriented software development.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CERTIFICATIONS & TRAINING (2x2 GRID)                               -->
+    <!-- ===================================================================== -->
+    <section id="certifications" class="py-16 sm:py-20 border-b border-[#D8E6F3] dark:border-[#23384E]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-2">
+            Verified Training
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#172533] dark:text-[#F1F6FA]">
+            Certifications &amp; Specialized Coursework
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          
+          <!-- Cert 1 -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] flex items-start gap-4 hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors shadow-sm">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-[#BBDDF7] flex items-center justify-center text-[#042C53]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs text-[#1D5C8C] dark:text-[#7CC2F5] font-bold">Routing &amp; Switching</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#172533] dark:text-[#F1F6FA] mt-0.5">
+                CCNA 1, 2 &amp; 3 Coursework
+              </h3>
+              <p class="text-sm text-[#475767] dark:text-[#9EB1C4] mt-1">
+                Sunrise Institute — Enterprise switching, VLANs, OSPFv2 routing, NAT, ACLs, and WAN concepts.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] flex items-start gap-4 hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors shadow-sm">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-[#BBDDF7] flex items-center justify-center text-[#042C53]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs text-[#1D5C8C] dark:text-[#7CC2F5] font-bold">Network Defense • 20 Hours</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#172533] dark:text-[#F1F6FA] mt-0.5">
+                Basic Defensive &amp; Offensive Cybersecurity
+              </h3>
+              <p class="text-sm text-[#475767] dark:text-[#9EB1C4] mt-1">
+                Sunrise Institute — Network reconnaissance, vulnerability enumeration, and defensive hardening fundamentals.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] flex items-start gap-4 hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors shadow-sm">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-[#BBDDF7] flex items-center justify-center text-[#042C53]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs text-[#1D5C8C] dark:text-[#7CC2F5] font-bold">Hardware &amp; OS</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#172533] dark:text-[#F1F6FA] mt-0.5">
+                Cisco IT Essentials
+              </h3>
+              <p class="text-sm text-[#475767] dark:text-[#9EB1C4] mt-1">
+                Cisco Networking Academy — PC assembly, preventative maintenance, OS installation, and endpoint troubleshooting.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] flex items-start gap-4 hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors shadow-sm">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-[#BBDDF7] flex items-center justify-center text-[#042C53]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs text-[#1D5C8C] dark:text-[#7CC2F5] font-bold">Technical Support Fundamentals</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#172533] dark:text-[#F1F6FA] mt-0.5">
+                Google IT Support Certificate (Course 1)
+              </h3>
+              <p class="text-sm text-[#475767] dark:text-[#9EB1C4] mt-1">
+                Coursera — Binary/networking layers, system administration basics, and structured help-desk troubleshooting.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CONTACT & FOOTER                                                   -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Left Column: Direct Contact Cards -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-2">
+                Connect
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#172533] dark:text-[#F1F6FA]">
+                Get In Touch
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-[#475767] dark:text-[#9EB1C4]">
+                Available for interviews, technical assessments, and internship or entry-level opportunities in Phnom Penh or remote NOC teams.
+              </p>
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- Email Card with Copy Button -->
+              <div class="p-4 rounded-xl bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] flex items-center justify-between gap-3 shadow-sm">
+                <div class="min-w-0">
+                  <p class="text-xs text-[#475767] dark:text-[#9EB1C4]">Email Address</p>
+                  <a id="contact-email-link" href="mailto:phoeurnsophanet@gmail.com" class="font-semibold text-sm text-[#1D5C8C] dark:text-[#7CC2F5] hover:underline truncate block">
+                    phoeurnsophanet@gmail.com
+                  </a>
+                </div>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="shrink-0 px-3 py-2 rounded-lg text-xs font-semibold bg-[#BBDDF7] text-[#042C53] hover:bg-[#A3D1F5] transition-colors"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- Phone Card -->
+              <div class="p-4 rounded-xl bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] shadow-sm">
+                <p class="text-xs text-[#475767] dark:text-[#9EB1C4]">Phone / Telegram</p>
+                <a id="contact-phone-link" href="tel:07155801574" class="font-semibold text-sm text-[#1D5C8C] dark:text-[#7CC2F5] hover:underline">
+                  0715 580 1574
+                </a>
+              </div>
+
+              <!-- LinkedIn & GitHub Cards -->
+              <div class="grid grid-cols-2 gap-3.5">
+                <a
+                  id="contact-linkedin-link"
+                  href="https://www.linkedin.com/in/phoeurn-sophanet-4626702b8/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-4 rounded-xl bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors flex items-center justify-between shadow-sm"
+                >
+                  <div>
+                    <p class="text-xs text-[#475767] dark:text-[#9EB1C4]">Profile</p>
+                    <p class="font-bold text-sm text-[#1D5C8C] dark:text-[#7CC2F5]">LinkedIn</p>
+                  </div>
+                  <svg class="w-4 h-4 text-[#1D5C8C] dark:text-[#7CC2F5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+
+                <a
+                  id="contact-github-link"
+                  href="https://github.com/phoeurnsophanet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-4 rounded-xl bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-colors flex items-center justify-between shadow-sm"
+                >
+                  <div>
+                    <p class="text-xs text-[#475767] dark:text-[#9EB1C4]">Repositories</p>
+                    <p class="font-bold text-sm text-[#1D5C8C] dark:text-[#7CC2F5]">GitHub</p>
+                  </div>
+                  <svg class="w-4 h-4 text-[#1D5C8C] dark:text-[#7CC2F5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Recruiter Message Form -->
+          <div class="lg:col-span-7">
+            <form id="recruiter-form" class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] space-y-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-[#172533] dark:text-[#F1F6FA]">Send a Direct Message</h3>
+                <span class="text-xs font-medium text-[#475767] dark:text-[#9EB1C4]">Response &lt; 24h</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-semibold text-[#172533] dark:text-[#F1F6FA] mb-1.5">Your Name / Company</label>
+                  <input
+                    id="sender-name"
+                    type="text"
+                    required
+                    placeholder="Jane Doe — Tech Recruiting"
+                    class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#F6FAFE] dark:bg-[#0B1520] border border-[#D8E6F3] dark:border-[#23384E] text-[#172533] dark:text-[#F1F6FA] placeholder-[#475767]/60 focus:outline-none focus:border-[#1D5C8C] dark:focus:border-[#7CC2F5]"
+                  />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-semibold text-[#172533] dark:text-[#F1F6FA] mb-1.5">Work Email</label>
+                  <input
+                    id="sender-email"
+                    type="email"
+                    required
+                    placeholder="recruiter@company.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#F6FAFE] dark:bg-[#0B1520] border border-[#D8E6F3] dark:border-[#23384E] text-[#172533] dark:text-[#F1F6FA] placeholder-[#475767]/60 focus:outline-none focus:border-[#1D5C8C] dark:focus:border-[#7CC2F5]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-subject" class="block text-xs font-semibold text-[#172533] dark:text-[#F1F6FA] mb-1.5">Inquiry Type</label>
+                <select
+                  id="sender-subject"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#F6FAFE] dark:bg-[#0B1520] border border-[#D8E6F3] dark:border-[#23384E] text-[#172533] dark:text-[#F1F6FA] focus:outline-none focus:border-[#1D5C8C] dark:focus:border-[#7CC2F5]"
+                >
+                  <option value="Network Engineering Opportunity">Network Engineering Opportunity</option>
+                  <option value="NOC Operations Role">NOC Operations Role</option>
+                  <option value="IT Support / Help Desk Role">IT Support / Help Desk Role</option>
+                  <option value="Request Latest Résumé (PDF)">Request Latest Résumé (PDF)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-semibold text-[#172533] dark:text-[#F1F6FA] mb-1.5">Message</label>
+                <textarea
+                  id="sender-message"
+                  rows="4"
+                  required
+                  placeholder="Hi Sophanet, we reviewed your portfolio and would like to discuss..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#F6FAFE] dark:bg-[#0B1520] border border-[#D8E6F3] dark:border-[#23384E] text-[#172533] dark:text-[#F1F6FA] placeholder-[#475767]/60 focus:outline-none focus:border-[#1D5C8C] dark:focus:border-[#7CC2F5]"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-sm bg-[#BBDDF7] text-[#042C53] hover:bg-[#A3D1F5] transition-colors shadow-sm"
+              >
+                Send Message
+              </button>
+
+              <!-- Form Feedback Banner -->
+              <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-[#D1FAE5] dark:bg-emerald-950/70 border border-emerald-400/50 text-[#065F46] dark:text-emerald-300 text-xs font-medium"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#D8E6F3] dark:border-[#23384E] py-8 bg-white dark:bg-[#0B1520]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#475767] dark:text-[#9EB1C4]">
+      <p>© <span id="footer-year"></span> Phoeurn Sophanet. Built for Network &amp; IT Infrastructure Roles.</p>
+      <p>Phnom Penh, Cambodia • Status: <span class="font-semibold text-[#065F46] dark:text-emerald-400">Online</span></p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CASE STUDY MODAL                                                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="case-study-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#172533]/60 dark:bg-[#0B1520]/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="modal-panel"
+      class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] shadow-2xl"
+    >
+      <!-- Modal Sticky Header -->
+      <div class="sticky top-0 z-10 px-6 py-4 bg-white/95 dark:bg-[#122131]/95 backdrop-blur border-b border-[#D8E6F3] dark:border-[#23384E] flex items-center justify-between gap-4">
+        <div>
+          <span id="modal-category" class="text-xs text-[#1D5C8C] dark:text-[#7CC2F5] font-bold"></span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-[#172533] dark:text-[#F1F6FA]"></h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close modal"
+          class="p-2 rounded-lg border border-[#D8E6F3] dark:border-[#23384E] text-[#475767] dark:text-[#9EB1C4] hover:text-[#172533] dark:hover:text-[#F1F6FA] hover:bg-[#F6FAFE] dark:hover:bg-[#0B1520] transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="p-6 space-y-6">
+        <!-- Enlarged SVG Preview -->
+        <div id="modal-diagram" class="rounded-xl overflow-hidden border border-[#D8E6F3] dark:border-[#23384E] bg-[#0B1520]"></div>
+
+        <!-- Tech Stack Pills -->
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+
+        <!-- Case Study Sections -->
+        <div class="space-y-4 text-sm leading-relaxed text-[#475767] dark:text-[#9EB1C4]">
+          <div class="p-4 rounded-xl bg-[#F6FAFE] dark:bg-[#0B1520] border border-[#D8E6F3] dark:border-[#23384E]">
+            <h4 class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-1.5">
+              01. Problem &amp; Objective
+            </h4>
+            <p id="modal-objective"></p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#F6FAFE] dark:bg-[#0B1520] border border-[#D8E6F3] dark:border-[#23384E]">
+            <h4 class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-1.5">
+              02. Technical Implementation &amp; Configurations
+            </h4>
+            <ul id="modal-implementation" class="list-disc pl-5 space-y-1.5"></ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#F6FAFE] dark:bg-[#0B1520] border border-[#D8E6F3] dark:border-[#23384E]">
+            <h4 class="text-xs uppercase tracking-wider text-[#1D5C8C] dark:text-[#7CC2F5] font-bold mb-1.5">
+              03. Key Outcomes &amp; Verification
+            </h4>
+            <p id="modal-outcomes"></p>
+          </div>
+        </div>
+
+        <!-- Optional Repository Link -->
+        <div id="modal-footer-actions" class="pt-2 flex flex-wrap items-center justify-end gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Clipboard / Alerts) -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#172533] dark:bg-[#122131] text-[#F1F6FA] border border-[#BBDDF7]/40 shadow-xl text-xs font-medium"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#BBDDF7]"></span>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DATA CONFIGURATION & INTERACTIVE LOGIC                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * SITE_CONFIG — Edit your personal details & résumé path in one place.
+     *
+     * HOW TO ENABLE DIRECT PDF RÉSUMÉ DOWNLOAD LATER:
+     * 1. Place your PDF file in the same folder as index.html (e.g., 'resume.pdf').
+     * 2. Change `resumeUrl: ''` below to `resumeUrl: './resume.pdf'`.
+     * 3. The Navbar and Hero buttons will automatically switch from
+     *    "Request Résumé" to a direct "Download Résumé" link.
+     * =========================================================================
+     */
+    const SITE_CONFIG = {
+      name: 'Phoeurn Sophanet',
+      headline: 'Network Engineering, NOC Operations & IT Support Specialist',
+      email: 'phoeurnsophanet@gmail.com',
+      phone: '0715 580 1574',
+      linkedin: 'https://www.linkedin.com/in/phoeurn-sophanet-4626702b8/',
+      github: 'https://github.com/phoeurnsophanet',
+      resumeUrl: '', // Example when ready: './Phoeurn_Sophanet_Resume.pdf'
+    };
+
+    /**
+     * =========================================================================
+     * PROJECTS_DATA — Add new projects anytime by pasting a new object below!
+     * =========================================================================
+     */
+    const PROJECTS_DATA = [
+      {
+        id: 'ospf-vlan-campus',
+        title: 'Enterprise Multi-Area OSPFv2 & VLAN Campus Network',
+        category: 'Networking',
+        summary:
+          'Segmented multi-building enterprise topology featuring Multi-Area OSPFv2 routing, 802.1Q trunking, Inter-VLAN routing, PAT outbound internet access, and security ACLs.',
+        tags: ['Cisco Packet Tracer', 'GNS3', 'OSPFv2', 'VLANs', 'NAT/PAT', 'ACLs'],
+        repoUrl: 'https://github.com/phoeurnsophanet',
+        objective:
+          'Design a scalable, loop-free campus network capable of isolating departmental traffic (IT, Accounting, Staff, Guest) while providing deterministic dynamic routing across three OSPF areas and secure NAT/PAT edge connectivity.',
+        implementation: [
+          'Configured Backbone Area 0 core routers linked to Area 1 (HQ Campus) and Area 2 (Branch Office) using VLSM-allocated /30 point-to-point transit subnets.',
+          'Implemented 802.1Q VLAN trunks and Router-on-a-Stick / SVI inter-VLAN routing with DHCP relay helpers.',
+          'Applied Extended Access Control Lists (ACLs) to block Guest Wi-Fi subnets from reaching internal management VLANs while permitting DNS and HTTP/HTTPS.',
+          'Configured Dynamic PAT (NAT Overload) on the edge router and hardened VTY lines with SSHv2 and role-based credentials.',
+        ],
+        outcomes:
+          'Achieved full OSPF neighbor adjacency across all areas with sub-second convergence verification, verified ACL packet filtering via extended pings, and documented complete IP addressing tables.',
+        svgDiagram: `
+          <svg viewBox="0 0 640 280" class="w-full h-48 sm:h-52 block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#0B1520"/>
+            <!-- Area 0 Backbone Box -->
+            <rect x="200" y="20" width="240" height="84" rx="10" fill="#122131" stroke="#7CC2F5" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="320" y="38" fill="#7CC2F5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle" font-weight="bold">OSPF AREA 0 (BACKBONE)</text>
+            <!-- Core Router -->
+            <rect x="275" y="48" width="90" height="42" rx="6" fill="#0B1520" stroke="#7CC2F5" stroke-width="1.5"/>
+            <text x="320" y="67" fill="#F1F6FA" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">CORE-R0</text>
+            <text x="320" y="81" fill="#34D399" font-family="Plus Jakarta Sans, sans-serif" font-size="9" text-anchor="middle">NAT/PAT Edge</text>
+            <!-- Links -->
+            <line x1="275" y1="75" x2="155" y2="145" stroke="#7CC2F5" stroke-width="2"/>
+            <line x1="365" y1="75" x2="485" y2="145" stroke="#7CC2F5" stroke-width="2"/>
+            <text x="190" y="108" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="9">10.0.0.0/30</text>
+            <text x="395" y="108" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="9">10.0.0.4/30</text>
+            <!-- Area 1 -->
+            <rect x="35" y="135" width="240" height="125" rx="10" fill="#122131" stroke="#23384E" stroke-width="1.5"/>
+            <text x="155" y="154" fill="#34D399" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle" font-weight="bold">AREA 1 — HQ CAMPUS</text>
+            <rect x="110" y="164" width="90" height="32" rx="5" fill="#0B1520" stroke="#9EB1C4"/>
+            <text x="155" y="184" fill="#F1F6FA" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">ABR-R1</text>
+            <line x1="155" y1="196" x2="155" y2="216" stroke="#34D399" stroke-width="1.5"/>
+            <rect x="65" y="216" width="180" height="30" rx="5" fill="#0B1520" stroke="#34D399"/>
+            <text x="155" y="235" fill="#F1F6FA" font-family="Plus Jakarta Sans, sans-serif" font-size="9" text-anchor="middle">VLAN 10 (IT) | VLAN 20 (ACCTG)</text>
+            <!-- Area 2 -->
+            <rect x="365" y="135" width="240" height="125" rx="10" fill="#122131" stroke="#23384E" stroke-width="1.5"/>
+            <text x="485" y="154" fill="#34D399" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle" font-weight="bold">AREA 2 — BRANCH</text>
+            <rect x="440" y="164" width="90" height="32" rx="5" fill="#0B1520" stroke="#9EB1C4"/>
+            <text x="485" y="184" fill="#F1F6FA" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">ABR-R2</text>
+            <line x1="485" y1="196" x2="485" y2="216" stroke="#34D399" stroke-width="1.5"/>
+            <rect x="395" y="216" width="180" height="30" rx="5" fill="#0B1520" stroke="#34D399"/>
+            <text x="485" y="235" fill="#F1F6FA" font-family="Plus Jakarta Sans, sans-serif" font-size="9" text-anchor="middle">VLAN 30 (STAFF) | ACL Filter</text>
+          </svg>
+        `,
+      },
+      {
+        id: 'shinobu-rgb-linux',
+        title: 'Shinobu — Per-Key RGB Keyboard Controller for Linux',
+        category: 'Linux & Systems',
+        summary:
+          'Native Ubuntu desktop utility built with Python and PySide6 to control MSI laptop per-key USB HID lighting zones, brightness levels, and udev hardware permissions.',
+        tags: ['Python', 'PySide6', 'Ubuntu Linux', 'USB HID', 'udev'],
+        repoUrl: 'https://github.com/phoeurnsophanet',
+        objective:
+          'Provide Linux users on MSI hardware with a responsive, driver-level graphical controller for per-key RGB backlight customization without relying on Windows-only vendor software.',
+        implementation: [
+          'Reverse-engineered and structured raw USB HID feature report byte packets in Python for real-time zone and key-level color updates.',
+          'Built a dark-themed PySide6 (Qt6) graphical interface featuring live color zone selectors, brightness sliders, and preset profile persistence.',
+          'Authored custom Linux udev rules (/etc/udev/rules.d/) to grant non-root user-space access to the keyboard HID endpoint safely.',
+        ],
+        outcomes:
+          'Delivered instantaneous hardware lighting updates on Ubuntu Linux with zero root-privilege prompts during daily operation and clean profile switching.',
+        svgDiagram: `
+          <svg viewBox="0 0 640 280" class="w-full h-48 sm:h-52 block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#0B1520"/>
+            <!-- App Window Frame -->
+            <rect x="60" y="22" width="520" height="236" rx="12" fill="#122131" stroke="#23384E" stroke-width="1.5"/>
+            <rect x="60" y="22" width="520" height="34" rx="12" fill="#0B1520"/>
+            <circle cx="82" cy="39" r="5" fill="#EF4444"/>
+            <circle cx="98" cy="39" r="5" fill="#F59E0B"/>
+            <circle cx="114" cy="39" r="5" fill="#10B981"/>
+            <text x="320" y="43" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Shinobu RGB Studio — /dev/hidraw2 (Connected)</text>
+            <!-- Keyboard Preview Matrix -->
+            <rect x="85" y="72" width="470" height="96" rx="8" fill="#0B1520" stroke="#23384E"/>
+            <!-- Simulated Per-Key Rows -->
+            <g font-family="Plus Jakarta Sans, sans-serif" font-size="9" text-anchor="middle">
+              <rect x="100" y="86" width="38" height="22" rx="4" fill="#7CC2F5" fill-opacity="0.25" stroke="#7CC2F5"/>
+              <text x="119" y="100" fill="#7CC2F5">ESC</text>
+              <rect x="146" y="86" width="38" height="22" rx="4" fill="#7CC2F5" fill-opacity="0.25" stroke="#7CC2F5"/>
+              <text x="165" y="100" fill="#7CC2F5">F1</text>
+              <rect x="192" y="86" width="38" height="22" rx="4" fill="#34D399" fill-opacity="0.25" stroke="#34D399"/>
+              <text x="211" y="100" fill="#34D399">F2</text>
+              <rect x="238" y="86" width="38" height="22" rx="4" fill="#34D399" fill-opacity="0.25" stroke="#34D399"/>
+              <text x="257" y="100" fill="#34D399">F3</text>
+              <rect x="284" y="86" width="38" height="22" rx="4" fill="#A855F7" fill-opacity="0.25" stroke="#A855F7"/>
+              <text x="303" y="100" fill="#C084FC">F4</text>
+              <rect x="330" y="86" width="210" height="22" rx="4" fill="#BBDDF7" fill-opacity="0.2" stroke="#BBDDF7"/>
+              <text x="435" y="100" fill="#F1F6FA">ZONE 3: SKY PULSE</text>
+
+              <rect x="100" y="118" width="54" height="22" rx="4" fill="#34D399" fill-opacity="0.25" stroke="#34D399"/>
+              <text x="127" y="132" fill="#34D399">TAB</text>
+              <rect x="162" y="118" width="42" height="22" rx="4" fill="#7CC2F5" fill-opacity="0.35" stroke="#7CC2F5"/>
+              <text x="183" y="132" fill="#F1F6FA">W</text>
+              <rect x="212" y="118" width="42" height="22" rx="4" fill="#7CC2F5" fill-opacity="0.35" stroke="#7CC2F5"/>
+              <text x="233" y="132" fill="#F1F6FA">A</text>
+              <rect x="262" y="118" width="42" height="22" rx="4" fill="#7CC2F5" fill-opacity="0.35" stroke="#7CC2F5"/>
+              <text x="283" y="132" fill="#F1F6FA">S</text>
+              <rect x="312" y="118" width="42" height="22" rx="4" fill="#7CC2F5" fill-opacity="0.35" stroke="#7CC2F5"/>
+              <text x="333" y="132" fill="#F1F6FA">D</text>
+              <rect x="362" y="118" width="178" height="22" rx="4" fill="#122131" stroke="#23384E"/>
+              <text x="451" y="132" fill="#9EB1C4">HID Packet: 0x02 0x01</text>
+            </g>
+            <!-- Brightness & Status Controls -->
+            <text x="85" y="194" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Brightness: 85%</text>
+            <rect x="85" y="204" width="280" height="8" rx="4" fill="#0B1520"/>
+            <rect x="85" y="204" width="235" height="8" rx="4" fill="#7CC2F5"/>
+            <rect x="395" y="186" width="160" height="34" rx="8" fill="#BBDDF7"/>
+            <text x="475" y="207" fill="#042C53" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle" font-weight="bold">Apply Profile</text>
+          </svg>
+        `,
+      },
+      {
+        id: 'csharp-banking-system',
+        title: 'Banking & Deposit Management Desktop System',
+        category: 'Software & Tools',
+        summary:
+          'Object-oriented C# .NET Windows Forms desktop application automating customer account creation, deposit/withdrawal ledger validation, and interest projections.',
+        tags: ['C#', '.NET WinForms', 'OOP', 'Financial Logic'],
+        repoUrl: 'https://github.com/phoeurnsophanet',
+        objective:
+          'Build a structured, reliable desktop banking simulation tool enforcing strict input validation, encapsulated account balance rules, and automated term-deposit interest calculations.',
+        implementation: [
+          'Designed modular C# classes utilizing encapsulation and inheritance for Savings, Checking, and Fixed-Deposit account behaviors.',
+          'Built a clean Windows Forms dashboard with real-time balance recalculation, transaction history logging, and overdraft prevention.',
+          'Implemented exception handling and numeric boundary checks to prevent invalid ledger entries.',
+        ],
+        outcomes:
+          'Demonstrated clean object-oriented architecture and reliable desktop UI state management for financial record workflows.',
+        svgDiagram: `
+          <svg viewBox="0 0 640 280" class="w-full h-48 sm:h-52 block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#0B1520"/>
+            <rect x="65" y="24" width="510" height="232" rx="12" fill="#122131" stroke="#23384E" stroke-width="1.5"/>
+            <!-- Sidebar -->
+            <rect x="65" y="24" width="145" height="232" rx="12" fill="#0B1520"/>
+            <text x="137" y="54" fill="#7CC2F5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle" font-weight="bold">CORE LEDGER</text>
+            <rect x="82" y="72" width="110" height="26" rx="6" fill="#BBDDF7"/>
+            <text x="137" y="89" fill="#042C53" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle" font-weight="bold">Accounts</text>
+            <text x="137" y="122" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">Deposits</text>
+            <text x="137" y="150" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">Interest Calc</text>
+            <text x="137" y="178" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">Audit Log</text>
+            <!-- Main Panel -->
+            <rect x="230" y="44" width="155" height="64" rx="8" fill="#0B1520" stroke="#23384E"/>
+            <text x="245" y="66" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="9">ACTIVE BALANCE</text>
+            <text x="245" y="92" fill="#34D399" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="bold">$12,450.00</text>
+            <rect x="400" y="44" width="155" height="64" rx="8" fill="#0B1520" stroke="#23384E"/>
+            <text x="415" y="66" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="9">PROJECTED APY</text>
+            <text x="415" y="92" fill="#7CC2F5" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="bold">+4.75% / yr</text>
+            <!-- Transaction Table Mockup -->
+            <rect x="230" y="124" width="325" height="112" rx="8" fill="#0B1520" stroke="#23384E"/>
+            <text x="245" y="146" fill="#7CC2F5" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="bold">TXN_ID     TYPE         AMOUNT      STATUS</text>
+            <line x1="240" y1="154" x2="545" y2="154" stroke="#23384E"/>
+            <text x="245" y="174" fill="#F1F6FA" font-family="Plus Jakarta Sans, sans-serif" font-size="10">#1042      DEPOSIT      +$1,200.00  VERIFIED</text>
+            <text x="245" y="196" fill="#F1F6FA" font-family="Plus Jakarta Sans, sans-serif" font-size="10">#1041      TERM_INT     +$48.50     POSTED</text>
+            <text x="245" y="218" fill="#9EB1C4" font-family="Plus Jakarta Sans, sans-serif" font-size="10">#1040      WITHDRAW     -$300.00    VERIFIED</text>
+          </svg>
+        `,
+      },
+    ];
+
+    // =========================================================================
+    // INITIALIZATION & DOM BINDING
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Apply SITE_CONFIG to DOM
+      document.getElementById('hero-name').textContent = SITE_CONFIG.name;
+      document.getElementById('hero-headline').textContent = SITE_CONFIG.headline;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      const emailLink = document.getElementById('contact-email-link');
+      emailLink.textContent = SITE_CONFIG.email;
+      emailLink.href = `mailto:${SITE_CONFIG.email}`;
+
+      const phoneLink = document.getElementById('contact-phone-link');
+      phoneLink.textContent = SITE_CONFIG.phone;
+      phoneLink.href = `tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`;
+
+      document.getElementById('contact-linkedin-link').href = SITE_CONFIG.linkedin;
+      document.getElementById('contact-github-link').href = SITE_CONFIG.github;
+
+      // Configure dynamic Résumé buttons based on SITE_CONFIG.resumeUrl
+      const hasResume = Boolean(SITE_CONFIG.resumeUrl && SITE_CONFIG.resumeUrl.trim() !== '');
+      const resumeTargets = [
+        { btn: document.getElementById('nav-resume-btn'), label: document.getElementById('nav-resume-label') },
+        { btn: document.getElementById('mobile-resume-btn'), label: document.getElementById('mobile-resume-label') },
+        { btn: document.getElementById('hero-resume-btn'), label: document.getElementById('hero-resume-label') },
+      ];
+
+      resumeTargets.forEach(({ btn, label }) => {
+        if (!btn || !label) return;
+        if (hasResume) {
+          btn.href = SITE_CONFIG.resumeUrl;
+          btn.setAttribute('download', '');
+          btn.setAttribute('target', '_blank');
+          label.textContent = 'Download Résumé (PDF)';
+        } else {
+          btn.href = '#contact';
+          btn.removeAttribute('download');
+          btn.removeAttribute('target');
+          label.textContent = 'Request Résumé';
+        }
+      });
+
+      // 2. Light / Dark Theme Toggle (Light Mode by default)
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const savedTheme = localStorage.getItem('ps-portfolio-theme');
+      if (savedTheme === 'dark') {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('ps-portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 3. Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuOpenIcon = document.getElementById('menu-open-icon');
+      const menuCloseIcon = document.getElementById('menu-close-icon');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isHidden;
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        menuOpenIcon.classList.toggle('hidden', shouldOpen);
+        menuCloseIcon.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 4. Render Projects & Handle Category Filtering
+      const projectsGrid = document.getElementById('projects-grid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+
+      function renderProjects(filterCategory = 'All') {
+        const filtered =
+          filterCategory === 'All'
+            ? PROJECTS_DATA
+            : PROJECTS_DATA.filter((project) => project.category === filterCategory);
+
+        projectsGrid.innerHTML = filtered
+          .map(
+            (project) => `
+            <article class="group rounded-2xl overflow-hidden bg-white dark:bg-[#122131] border border-[#D8E6F3] dark:border-[#23384E] hover:border-[#1D5C8C] dark:hover:border-[#7CC2F5] transition-all flex flex-col justify-between shadow-sm">
+              <div>
+                <!-- Inline SVG Technical Diagram -->
+                <div class="border-b border-[#D8E6F3] dark:border-[#23384E] bg-[#0B1520] overflow-hidden">
+                  ${project.svgDiagram}
+                </div>
+
+                <div class="p-6 space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#BBDDF7] text-[#042C53]">
+                      ${project.category}
+                    </span>
+                  </div>
+
+                  <h3 class="text-lg font-bold text-[#172533] dark:text-[#F1F6FA] group-hover:text-[#1D5C8C] dark:group-hover:text-[#7CC2F5] transition-colors">
+                    ${project.title}
+                  </h3>
+
+                  <p class="text-sm text-[#475767] dark:text-[#9EB1C4] leading-relaxed">
+                    ${project.summary}
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${project.tags
+                      .map(
+                        (tag) =>
+                          `<span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#BBDDF7] text-[#042C53]">${tag}</span>`
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-project-id="${project.id}"
+                  class="open-case-study-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#BBDDF7] text-[#042C53] hover:bg-[#A3D1F5] transition-colors"
+                >
+                  <span>View Case Study</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+
+        // Bind modal openers to newly rendered cards
+        document.querySelectorAll('.open-case-study-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openCaseStudyModal(btn.dataset.projectId));
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove('bg-[#BBDDF7]', 'text-[#042C53]', 'font-semibold');
+            b.classList.add('bg-white', 'dark:bg-[#122131]', 'text-[#1D5C8C]', 'dark:text-[#7CC2F5]', 'border', 'border-[#BBDDF7]', 'dark:border-[#23384E]', 'font-medium');
+          });
+          btn.classList.remove('bg-white', 'dark:bg-[#122131]', 'text-[#1D5C8C]', 'dark:text-[#7CC2F5]', 'border', 'border-[#BBDDF7]', 'dark:border-[#23384E]', 'font-medium');
+          btn.classList.add('bg-[#BBDDF7]', 'text-[#042C53]', 'font-semibold');
+
+          renderProjects(btn.dataset.filter);
+        });
+      });
+
+      renderProjects('All');
+
+      // 5. Case Study Modal Logic
+      const modal = document.getElementById('case-study-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      function openCaseStudyModal(projectId) {
+        const project = PROJECTS_DATA.find((p) => p.id === projectId);
+        if (!project) return;
+
+        document.getElementById('modal-category').textContent = project.category;
+        document.getElementById('modal-title').textContent = project.title;
+        document.getElementById('modal-diagram').innerHTML = project.svgDiagram;
+        document.getElementById('modal-objective').textContent = project.objective;
+        document.getElementById('modal-outcomes').textContent = project.outcomes;
+
+        document.getElementById('modal-tags').innerHTML = project.tags
+          .map(
+            (tag) =>
+              `<span class="px-3 py-1 rounded-lg text-xs font-medium bg-[#BBDDF7] text-[#042C53]">${tag}</span>`
+          )
+          .join('');
+
+        document.getElementById('modal-implementation').innerHTML = project.implementation
+          .map((step) => `<li>${step}</li>`)
+          .join('');
+
+        const footerActions = document.getElementById('modal-footer-actions');
+        footerActions.innerHTML = project.repoUrl
+          ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#BBDDF7] text-[#042C53] hover:bg-[#A3D1F5] transition-colors">
+               <span>View on GitHub</span>
+               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                 <polyline points="15 3 21 3 21 9"></polyline>
+                 <line x1="10" y1="14" x2="21" y2="3"></line>
+               </svg>
+             </a>`
+          : '';
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCaseStudyModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      closeModalBtn.addEventListener('click', closeCaseStudyModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCaseStudyModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeCaseStudyModal();
+        }
+      });
+
+      // 6. Toast Notification & Copy Email to Clipboard
+      const toastEl = document.getElementById('toast-notification');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimeout;
+
+      function showToast(message) {
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex');
+        }, 3000);
+      }
+
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = SITE_CONFIG.email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied: ${SITE_CONFIG.email}`);
+        } catch (err) {
+          showToast(`Email: ${SITE_CONFIG.email}`);
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // 7. Recruiter Contact Form Submission Handler
+      const recruiterForm = document.getElementById('recruiter-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      recruiterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const subject = document.getElementById('sender-subject').value;
+
+        formFeedback.textContent = `Thank you, ${name}! Your "${subject}" inquiry has been prepared. You can also reach me directly at ${SITE_CONFIG.email}.`;
+        formFeedback.classList.remove('hidden');
+        showToast('Message logged! Thank you for reaching out.');
+        recruiterForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
